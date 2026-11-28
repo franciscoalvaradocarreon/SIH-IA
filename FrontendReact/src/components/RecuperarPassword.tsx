@@ -169,7 +169,7 @@ const RecuperarPassword: React.FC = () => {
                   disabled={loading}
                   fullWidth
                   size="lg"
-                  className="!bg-gradient-to-r !from-blue-600 !to-indigo-600 hover:!from-blue-700 hover:!to-indigo-700 shadow-lg shadow-blue-500/30 dark:shadow-blue-800/20 text-white font-semibold py-3 rounded-xl transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none"
+                  className="!bg-blue-600 !text-white hover:!bg-blue-700 font-semibold py-3 rounded-xl transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {loading ? (
                     <span className="flex items-center justify-center gap-2">

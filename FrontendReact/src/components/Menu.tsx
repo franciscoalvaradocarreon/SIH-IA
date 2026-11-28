@@ -362,28 +362,10 @@ const Menu: React.FC = () => {
         ))}
       </ul>
 
-      {/* Footer: Controles */}
-      <div className={`border-t border-gray-400 dark:border-gray-700 p-3 space-y-2 ${collapsed ? 'flex flex-col items-center' : ''}`}>
-        <button
-          onClick={toggleTheme}
-          className={`flex items-center ${collapsed ? 'justify-center' : 'gap-3'} w-full px-4 py-2.5 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-200`}
-          title={isDark ? 'Modo claro' : 'Modo oscuro'}
-        >
-          {isDark ? (
-            <>
-              <IconsMd.MdLightMode className="w-5 h-5 text-yellow-400 flex-shrink-0" />
-              {!collapsed && <span className="text-sm font-medium">Modo claro</span>}
-            </>
-          ) : (
-            <>
-              <IconsMd.MdDarkMode className="w-5 h-5 flex-shrink-0" />
-              {!collapsed && <span className="text-sm font-medium">Modo oscuro</span>}
-            </>
-          )}
-        </button>
+      {/* Footer: la fila unica es "Cerrar sesión · versión · tema" */}
+      <div className={`border-t border-gray-400 dark:border-gray-700 p-3 ${collapsed ? 'flex flex-col items-center' : ''}`}>
 
-        {/* Cerrar sesión y versión comparten fila: la versión a la misma altura, al extremo
-            derecho. Con el menú colapsado no cabe y se omite (sigue en el tooltip del boton). */}
+        {/* Cerrar sesión, versión y tema comparten fila, en ese orden de izquierda a derecha. */}
         <div className="flex items-center gap-2">
           <button
             onClick={handleLogout}
@@ -408,6 +390,22 @@ construido: ${version.construido}`}
               {version.version}
             </span>
           )}
+
+          {/* Tema: icono solo, al extremo derecho de la fila. El texto ("modo claro/oscuro")
+              vive en el tooltip y en aria-label, para no repetir en pantalla lo que el icono
+              ya dice y para no robar ancho a "Cerrar sesión". */}
+          <button
+            onClick={toggleTheme}
+            className="shrink-0 rounded-lg p-2 text-gray-500 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800 transition-colors"
+            title={isDark ? 'Modo claro' : 'Modo oscuro'}
+            aria-label={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+          >
+            {isDark ? (
+              <IconsMd.MdLightMode className="w-5 h-5" />
+            ) : (
+              <IconsMd.MdDarkMode className="w-5 h-5" />
+            )}
+          </button>
         </div>
       </div>
     </nav>
@@ -452,6 +450,36 @@ const MenuItemRenderer: React.FC<{
       navigate(item.path);
     }
   };
+
+  /*
+   * COLAPSADO: una seccion no es una pantalla.
+   *
+   * Su cabecera es un desplegable, asi que pintarla como icono dejaba al usuario con
+   * seis iconos que no navegan a ninguna parte. Aqui se pintan SUS HIJOS, uno por
+   * icono, con su title. Se cierra con una hairline para separar secciones, que es lo
+   * que evita una columna de veinticuatro iconos seguidos sin principio ni fin.
+   *
+   * Los hijos van por el mismo renderer, asi que heredan permisos, estado activo y el
+   * aviso de "generacion en curso" sin duplicar esa logica.
+   */
+  if (collapsed && hasChildren) {
+    return (
+      <li className="list-none">
+        <ul className="space-y-1">
+          {item.hijos.map(hijo => (
+            <MenuItemRenderer
+              key={hijo.id}
+              item={hijo}
+              currentPath={currentPath}
+              level={level + 1}
+              collapsed
+            />
+          ))}
+        </ul>
+        <div className="mx-3 my-2 h-px bg-gray-300 dark:bg-gray-700" />
+      </li>
+    );
+  }
 
   const paddingLeft = collapsed ? 0 : 12 + level * 16;
 

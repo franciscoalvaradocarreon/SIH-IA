@@ -3,12 +3,15 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Button } from '@thirdbracket/bracketui';
 import { MdEmail, MdLock, MdSchool, MdDarkMode, MdLightMode } from 'react-icons/md';
+import { PALETAS, guardarPaleta, paletaGuardada, type NombrePaleta } from '../utils/paletas';
 
 const Login: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  // Paleta de color del sistema. Se guarda en este navegador; el servidor no la conoce.
+  const [paleta, setPaleta] = useState<NombrePaleta>(paletaGuardada);
   const { login, seleccionarEscuela, isAuthenticated, escuelaActivaId } = useAuth();
   const navigate = useNavigate();
 
@@ -156,12 +159,49 @@ const Login: React.FC = () => {
               </Link>
             </div>
 
+            {/* Paleta de color. Tres bolitas por opcion: papel, tinta y acento.
+                Se aplica al instante y queda guardada en este navegador. */}
+            <div className="mt-5">
+              <div className="mb-2 flex items-center justify-between">
+                <span className="text-xs font-medium text-gray-600 dark:text-gray-400">Colores del sistema</span>
+                <span className="text-xs text-gray-500 dark:text-gray-500">{PALETAS[paleta].etiqueta}</span>
+              </div>
+              <div className="flex gap-2">
+                {(Object.keys(PALETAS) as NombrePaleta[]).map(p => {
+                  const r = PALETAS[p];
+                  const activa = p === paleta;
+                  return (
+                    <button
+                      key={p}
+                      type="button"
+                      onClick={() => {
+                        setPaleta(p);
+                        guardarPaleta(p);
+                      }}
+                      title={`${r.etiqueta} — ${r.idea}`}
+                      aria-label={`Usar la paleta ${r.etiqueta}`}
+                      aria-pressed={activa}
+                      className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg border px-2 py-2 transition-colors ${
+                        activa
+                          ? 'border-gray-500 dark:border-gray-400'
+                          : 'border-gray-300 hover:border-gray-400 dark:border-gray-600'
+                      }`}
+                    >
+                      <span className="h-3 w-3 rounded-full" style={{ backgroundColor: r.papel }} />
+                      <span className="h-3 w-3 rounded-full" style={{ backgroundColor: r.tinta }} />
+                      <span className="h-3 w-3 rounded-full" style={{ backgroundColor: r.acento }} />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
             <Button
               type="submit"
               disabled={loading}
               fullWidth
               size="lg"
-              className="mt-2 !bg-gradient-to-r !from-blue-600 !to-indigo-600 hover:!from-blue-700 hover:!to-indigo-700 shadow-lg shadow-blue-500/30 dark:shadow-blue-800/20 text-white font-semibold py-3 rounded-xl transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98]"
+              className="mt-2 !bg-blue-600 !text-white hover:!bg-blue-700 font-semibold py-3 rounded-xl transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {loading ? (
                 <span className="flex items-center justify-center gap-2">

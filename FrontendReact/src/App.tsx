@@ -54,7 +54,7 @@ function App() {
     <BrowserRouter>
       <AuthProvider>
         <Routes>
-          {/* Rutas públicas */}
+          {/* Rutas pÃƒÂºblicas */}
           <Route path="/login" element={<Login />} />
           <Route path="/seleccionar-escuela" element={<EscuelaSelector />} />
           <Route path="/recuperar-password" element={<RecuperarPassword />} />
@@ -73,7 +73,7 @@ function App() {
                   Solo ADMIN: pantallas que el backend restringe con
                   hasRole('ADMIN') en @PreAuthorize y en las reglas de ruta.
                   Si un COORDINADOR o MAESTRO entra por URL, se le redirige
-                  al inicio en lugar de mostrarle una pantalla que fallará.
+                  al inicio en lugar de mostrarle una pantalla que fallarÃƒÂ¡.
                   ===================================================== */}
               <Route element={<PrivateRoute roles={['ADMIN']} />}>
                 {/* Escuelas */}
@@ -172,12 +172,12 @@ function App() {
               <Route path="/reportes/cerebro" element={<ReporteCerebro />} />
               <Route path="/reportes/asignacion" element={<ReporteAsignacion />} />
 
-              {/* Agrega más rutas aquí */}
+              {/* Agrega mÃƒÂ¡s rutas aquÃƒÂ­ */}
             </Route>
           </Route>
 
           {/* Ruta no encontrada (404) */}
-          <Route path="*" element={<div className="p-8 text-center text-2xl text-gray-600 dark:text-gray-400">Página no encontrada</div>} />
+          <Route path="*" element={<div className="p-8 text-center text-2xl text-gray-600 dark:text-gray-400">PÃƒÂ¡gina no encontrada</div>} />
         </Routes>
       </AuthProvider>
     </BrowserRouter>

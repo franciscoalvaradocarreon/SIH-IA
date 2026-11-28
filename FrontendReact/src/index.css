@@ -108,3 +108,23 @@ html.dark {
     background: #fff !important;
   }
 }
+
+/* ── Paleta por defecto (Terracotta + Mustard) ────────────────────────────────
+   Las escribe tambien src/utils/paletas.ts al arrancar y al cambiar de paleta.
+   Estan aqui para que la primera pintura ya tenga color, antes de que corra JS. */
+:root {
+  --gray-50: 251 246 234;  --gray-100: 246 238 220; --gray-200: 234 223 198;
+  --gray-300: 217 201 168; --gray-400: 185 164 131; --gray-500: 151 130 102;
+  --gray-600: 122 103 80;  --gray-700: 95 80 63;    --gray-800: 68 58 46;
+  --gray-900: 43 36 28;    --gray-950: 25 20 16;
+
+  --blue-50: 253 242 232;  --blue-100: 250 225 206; --blue-200: 243 195 164;
+  --blue-300: 231 158 116; --blue-400: 217 119 72;  --blue-500: 194 84 42;
+  --blue-600: 194 65 12;   --blue-700: 154 52 18;   --blue-800: 124 45 18;
+  --blue-900: 92 33 16;    --blue-950: 58 20 8;
+
+  --amber-50: 254 249 231; --amber-100: 253 240 191; --amber-200: 250 226 138;
+  --amber-300: 245 206 74; --amber-400: 234 179 8;   --amber-500: 209 154 6;
+  --amber-600: 173 124 4;  --amber-700: 138 98 3;    --amber-800: 107 76 3;
+  --amber-900: 78 55 2;    --amber-950: 51 36 10;
+}
