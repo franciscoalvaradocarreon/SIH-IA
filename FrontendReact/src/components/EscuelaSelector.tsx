@@ -1,23 +1,27 @@
 // src/components/EscuelaSelection.tsx
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { MdSchool, MdArrowForward } from 'react-icons/md';
 
 const EscuelaSelection: React.FC = () => {
-  const { escuelasDisponibles, seleccionarEscuela } = useAuth();
+  const { escuelasDisponibles, seleccionarEscuela, escuelaActivaId } = useAuth();
+  const navigate = useNavigate();
   const [cargando, setCargando] = useState(false);
 
-  const handleSeleccionar = async (escuela: any) => {
-    setCargando(true);
-    try {
-      await seleccionarEscuela(escuela);
-      // Redirigir al dashboard
-      window.location.href = '/';
-    } catch (error) {
-      console.error('Error al seleccionar escuela:', error);
-    } finally {
-      setCargando(false);
+  // Igual que en Login: esperar a que el contexto tenga la escuela activa
+  // antes de navegar. Con window.location.href se recargaba la app entera
+  // y PrivateRoute alcanzaba a ver el estado anterior (sin escuela/token),
+  // mandando a /login; al refrescar, el estado ya estaba en localStorage.
+  useEffect(() => {
+    if (escuelaActivaId) {
+      navigate('/dashboard', { replace: true });
     }
+  }, [escuelaActivaId, navigate]);
+
+  const handleSeleccionar = (escuela: any) => {
+    setCargando(true);
+    seleccionarEscuela(escuela);
   };
 
   if (!escuelasDisponibles || escuelasDisponibles.length === 0) {
