@@ -13,7 +13,7 @@
  *    senal  -> segundo acento: taller, aviso, lo que hay que mirar
  */
 
-export type NombrePaleta = 'terracota' | 'ciruela' | 'esmeralda';
+export type NombrePaleta = 'terracota' | 'ciruela' | 'esmeralda' | 'navy';
 
 type Receta = {
   etiqueta: string;
@@ -32,6 +32,14 @@ export const PALETAS: Record<NombrePaleta, Receta> = {
     tinta: '#2B241C',
     acento: '#C2410C',
     senal: '#EAB308',
+  },
+  navy: {
+    etiqueta: 'Navy + Electric Blue',
+    idea: 'Confianza, azul eléctrico',
+    papel: '#FFFFFF',
+    tinta: '#0F172A',
+    acento: '#3B82F6',
+    senal: '#60A5FA',
   },
   ciruela: {
     etiqueta: 'Plum + Lavender',
@@ -124,6 +132,9 @@ export function aplicarPaleta(nombre: NombrePaleta): void {
     }
   }
   raiz.dataset.paleta = nombre;
+  // Activa la capa de vidrio definida en index.css. Quitar este atributo la apaga
+  // sin deshacer nada mas: la regla CSS solo aplica bajo [data-glass="on"].
+  raiz.dataset.glass = 'on';
 }
 
 export function paletaGuardada(): NombrePaleta {

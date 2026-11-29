@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Button } from '@thirdbracket/bracketui';
-import { MdEmail, MdLock, MdSchool, MdDarkMode, MdLightMode } from 'react-icons/md';
+import { MdEmail, MdLock, MdSchool, MdDarkMode, MdLightMode, MdPalette, MdCheck } from 'react-icons/md';
 import { PALETAS, guardarPaleta, paletaGuardada, type NombrePaleta } from '../utils/paletas';
 
 const Login: React.FC = () => {
@@ -12,6 +12,7 @@ const Login: React.FC = () => {
   const [loading, setLoading] = useState(false);
   // Paleta de color del sistema. Se guarda en este navegador; el servidor no la conoce.
   const [paleta, setPaleta] = useState<NombrePaleta>(paletaGuardada);
+  const [paletaAbierta, setPaletaAbierta] = useState(false);
   const { login, seleccionarEscuela, isAuthenticated, escuelaActivaId } = useAuth();
   const navigate = useNavigate();
 
@@ -19,7 +20,7 @@ const Login: React.FC = () => {
     document.documentElement.classList.contains('dark')
   );
 
-  // 🔥 Redirigir automáticamente cuando el usuario esté autenticado Y tenga
+  // ðŸ”¥ Redirigir autom¡ticamente cuando el usuario est© autenticado Y tenga
   // escuela activa. Evita la race condition de llamar navigate() justo
   // después de seleccionarEscuela(), cuando el estado de React aún no se ha
   // propagado y PrivateRoute vería escuelaActivaId = null.
@@ -159,41 +160,69 @@ const Login: React.FC = () => {
               </Link>
             </div>
 
-            {/* Paleta de color. Tres bolitas por opcion: papel, tinta y acento.
-                Se aplica al instante y queda guardada en este navegador. */}
-            <div className="mt-5">
-              <div className="mb-2 flex items-center justify-between">
-                <span className="text-xs font-medium text-gray-600 dark:text-gray-400">Colores del sistema</span>
-                <span className="text-xs text-gray-500 dark:text-gray-500">{PALETAS[paleta].etiqueta}</span>
-              </div>
-              <div className="flex gap-2">
-                {(Object.keys(PALETAS) as NombrePaleta[]).map(p => {
-                  const r = PALETAS[p];
-                  const activa = p === paleta;
-                  return (
-                    <button
-                      key={p}
-                      type="button"
-                      onClick={() => {
-                        setPaleta(p);
-                        guardarPaleta(p);
-                      }}
-                      title={`${r.etiqueta} — ${r.idea}`}
-                      aria-label={`Usar la paleta ${r.etiqueta}`}
-                      aria-pressed={activa}
-                      className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg border px-2 py-2 transition-colors ${
-                        activa
-                          ? 'border-gray-500 dark:border-gray-400'
-                          : 'border-gray-300 hover:border-gray-400 dark:border-gray-600'
-                      }`}
-                    >
-                      <span className="h-3 w-3 rounded-full" style={{ backgroundColor: r.papel }} />
-                      <span className="h-3 w-3 rounded-full" style={{ backgroundColor: r.tinta }} />
-                      <span className="h-3 w-3 rounded-full" style={{ backgroundColor: r.acento }} />
-                    </button>
-                  );
-                })}
-              </div>
+            {/* Selector de paleta: un boton con la paleta activa y un panel con las
+                opciones. Mas compacto que cuatro botones, y el nombre solo se lee
+                donde hace falta. */}
+            <div className="relative mt-5">
+              <button
+                type="button"
+                onClick={() => setPaletaAbierta(v => !v)}
+                aria-expanded={paletaAbierta}
+                aria-haspopup="listbox"
+                className="flex w-full items-center justify-between gap-3 rounded-xl border border-gray-300 px-3 py-2.5 text-left transition-colors hover:border-gray-400 dark:border-gray-600 dark:hover:border-gray-500"
+              >
+                <span className="flex items-center gap-3">
+                  <span className="flex -space-x-1">
+                    <span className="h-4 w-4 rounded-full border border-black/10" style={{ backgroundColor: PALETAS[paleta].papel }} />
+                    <span className="h-4 w-4 rounded-full border border-black/10" style={{ backgroundColor: PALETAS[paleta].tinta }} />
+                    <span className="h-4 w-4 rounded-full border border-black/10" style={{ backgroundColor: PALETAS[paleta].acento }} />
+                  </span>
+                  <span className="text-xs">
+                    <span className="block text-gray-500 dark:text-gray-400">Colores del sistema</span>
+                    <span className="block font-medium text-gray-800 dark:text-gray-200">{PALETAS[paleta].etiqueta}</span>
+                  </span>
+                </span>
+                <MdPalette className={`h-4 w-4 text-gray-500 transition-transform ${paletaAbierta ? 'rotate-180' : ''}`} />
+              </button>
+
+              {paletaAbierta && (
+                <div
+                  role="listbox"
+                  className="absolute left-0 right-0 z-20 mt-2 overflow-hidden rounded-xl border border-gray-300 bg-white/95 shadow-lg backdrop-blur-md dark:border-gray-600 dark:bg-gray-800/95"
+                >
+                  {(Object.keys(PALETAS) as NombrePaleta[]).map(p => {
+                    const r = PALETAS[p];
+                    const activa = p === paleta;
+                    return (
+                      <button
+                        key={p}
+                        type="button"
+                        role="option"
+                        aria-selected={activa}
+                        onClick={() => {
+                          setPaleta(p);
+                          guardarPaleta(p);
+                          setPaletaAbierta(false);
+                        }}
+                        className={`flex w-full items-center gap-3 px-3 py-2 text-left transition-colors ${
+                          activa ? 'bg-gray-100 dark:bg-gray-700' : 'hover:bg-gray-50 dark:hover:bg-gray-700/60'
+                        }`}
+                      >
+                        <span className="flex -space-x-1">
+                          <span className="h-4 w-4 rounded-full border border-black/10" style={{ backgroundColor: r.papel }} />
+                          <span className="h-4 w-4 rounded-full border border-black/10" style={{ backgroundColor: r.tinta }} />
+                          <span className="h-4 w-4 rounded-full border border-black/10" style={{ backgroundColor: r.acento }} />
+                        </span>
+                        <span className="flex-1 text-xs">
+                          <span className="block font-medium text-gray-800 dark:text-gray-100">{r.etiqueta}</span>
+                          <span className="block text-gray-500 dark:text-gray-400">{r.idea}</span>
+                        </span>
+                        {activa && <MdCheck className="h-4 w-4 text-gray-700 dark:text-gray-200" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
             <Button

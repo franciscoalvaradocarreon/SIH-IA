@@ -65,7 +65,7 @@ const TiposEspacio: React.FC = () => {
       const res = await tiposEspacioService.listar(turnoId, false);
       setTipos(res.data);
     } catch (e: any) {
-      setError(e.response?.data?.message ?? 'No se pudo cargar el catÃ¡logo');
+      setError(e.response?.data?.message ?? 'No se pudo cargar el catálogo');
     } finally {
       setCargando(false);
     }
@@ -150,7 +150,7 @@ const TiposEspacio: React.FC = () => {
   if (turnos.length === 0) {
     return (
       <div className="p-8 text-center text-gray-600 dark:text-gray-400">
-        Este semestre no tiene turnos activos. Crea un turno y vuelve a esta pantalla: el catÃ¡logo
+        Este semestre no tiene turnos activos. Crea un turno y vuelve a esta pantalla: el catálogo
         de laboratorios y talleres va por turno.
       </div>
     );
@@ -165,7 +165,7 @@ const TiposEspacio: React.FC = () => {
             Laboratorios y talleres
           </h1>
           <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
-            Semestre: <strong>{semestreActivo.nombre}</strong> Â· el tipo se elige en el aula.
+            Semestre: <strong>{semestreActivo.nombre}</strong> · el tipo se elige en el aula.
           </p>
         </div>
         <div className="flex gap-2">
@@ -227,14 +227,14 @@ const TiposEspacio: React.FC = () => {
             {cargando && (
               <tr>
                 <td colSpan={4} className="px-5 py-8 text-center text-gray-500 dark:text-gray-400">
-                  Cargandoâ€¦
+                  Cargando…
                 </td>
               </tr>
             )}
             {!cargando && tipos.length === 0 && (
               <tr>
                 <td colSpan={4} className="px-5 py-8 text-center text-gray-500 dark:text-gray-400">
-                  TodavÃ­a no hay tipos en este semestre. Crea el primero.
+                  Todavía no hay tipos en este semestre. Crea el primero.
                 </td>
               </tr>
             )}
@@ -335,7 +335,7 @@ const TiposEspacio: React.FC = () => {
                 onChange={(e) => setForm({ ...form, nombre: e.target.value })}
                 required
                 maxLength={80}
-                placeholder="Laboratorio de CÃ³mputo"
+                placeholder="Laboratorio de Cómputo"
                 className="w-full rounded-lg border border-gray-400 bg-white px-3 py-2 text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
               />
             </div>
@@ -360,7 +360,7 @@ const TiposEspacio: React.FC = () => {
                 disabled={guardando}
                 className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-60"
               >
-                {guardando ? 'Guardandoâ€¦' : 'Guardar'}
+                {guardando ? 'Guardando…' : 'Guardar'}
               </button>
             </div>
           </form>
@@ -375,12 +375,12 @@ const TiposEspacio: React.FC = () => {
                 <MdWarning className="text-2xl" />
               </div>
               <h3 className="text-lg font-bold text-gray-800 dark:text-white">
-                Confirmar eliminaciÃ³n
+                Confirmar eliminación
               </h3>
             </div>
 
             <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-              Â¿EstÃ¡s seguro de que quieres eliminar este tipo de espacio?
+              ¿Estás seguro de que quieres eliminar este tipo de espacio?
             </p>
 
             <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-3 mb-4 text-sm">
@@ -395,7 +395,7 @@ const TiposEspacio: React.FC = () => {
                   <div className="text-xs text-gray-500 dark:text-gray-400">
                     {nombreClase(aDesactivar.clase)}
                     {turnos.find((t) => t.id === aDesactivar.turnoId)?.nombre
-                      ? ` Â· ${turnos.find((t) => t.id === aDesactivar.turnoId)!.nombre}`
+                      ? ` · ${turnos.find((t) => t.id === aDesactivar.turnoId)!.nombre}`
                       : ''}
                   </div>
                 </div>
@@ -409,7 +409,7 @@ const TiposEspacio: React.FC = () => {
             </div>
 
             <p className="text-xs text-red-600 dark:text-red-400 mb-4">
-              DejarÃ¡ de ofrecerse al crear aulas. Las aulas que ya lo usan conservan su tipo.
+              Dejará de ofrecerse al crear aulas. Las aulas que ya lo usan conservan su tipo.
             </p>
 
             <div className="flex gap-3">

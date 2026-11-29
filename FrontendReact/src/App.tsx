@@ -25,6 +25,7 @@ import Grupos from './components/Grupos';
 import GrupoForm from './components/GrupoForm';
 import AulaForm from './components/AulaForm';
 import Aulas from './components/Aulas';
+import DemoPaletas from './components/DemoPaletas';
 import RolMenu from './components/RolMenu';
 import MenuCrudForm from './components/MenuCrudForm';
 import MenuCrud from './components/MenuCrud';
@@ -54,13 +55,15 @@ function App() {
     <BrowserRouter>
       <AuthProvider>
         <Routes>
-          {/* Rutas pÃƒÂºblicas */}
+          {/* Rutas públicas */}
           <Route path="/login" element={<Login />} />
+          {/* Demo temporal de paletas: fuera del Layout y sin sesion. No es producto. */}
+          <Route path="/demo-paletas" element={<DemoPaletas />} />
           <Route path="/seleccionar-escuela" element={<EscuelaSelector />} />
           <Route path="/recuperar-password" element={<RecuperarPassword />} />
           <Route path="/restablecer-password" element={<RestablecerPassword />} />
 
-          {/* Rutas protegidas con layout */}
+          {/* Rutas públicas */}
           <Route element={<PrivateRoute />}>
             <Route element={<Layout />}>
               <Route path="/" element={<Dashboard />} />
@@ -73,7 +76,7 @@ function App() {
                   Solo ADMIN: pantallas que el backend restringe con
                   hasRole('ADMIN') en @PreAuthorize y en las reglas de ruta.
                   Si un COORDINADOR o MAESTRO entra por URL, se le redirige
-                  al inicio en lugar de mostrarle una pantalla que fallarÃƒÂ¡.
+        // Sin coincidencia: se envía al inicio en lugar de mostrarle una pantalla que fallará.
                   ===================================================== */}
               <Route element={<PrivateRoute roles={['ADMIN']} />}>
                 {/* Escuelas */}
@@ -172,12 +175,12 @@ function App() {
               <Route path="/reportes/cerebro" element={<ReporteCerebro />} />
               <Route path="/reportes/asignacion" element={<ReporteAsignacion />} />
 
-              {/* Agrega mÃƒÂ¡s rutas aquÃƒÂ­ */}
+          {/* Agrega más rutas aquí */}
             </Route>
           </Route>
 
           {/* Ruta no encontrada (404) */}
-          <Route path="*" element={<div className="p-8 text-center text-2xl text-gray-600 dark:text-gray-400">PÃƒÂ¡gina no encontrada</div>} />
+          <Route path="*" element={<div className="p-8 text-center text-2xl text-gray-500">Página no encontrada. Vuelve al inicio.</div>} />
         </Routes>
       </AuthProvider>
     </BrowserRouter>

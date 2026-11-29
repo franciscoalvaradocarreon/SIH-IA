@@ -128,3 +128,42 @@ html.dark {
   --amber-600: 173 124 4;  --amber-700: 138 98 3;    --amber-800: 107 76 3;
   --amber-900: 78 55 2;    --amber-950: 51 36 10;
 }
+
+/* ── Capa de vidrio (glass) ───────────────────────────────────────────────────
+   Se activa con data-glass="on" en <html>, que pone utils/paletas.ts. Quitar ese
+   atributo apaga el efecto entero sin tocar ninguna pantalla.
+
+   Alcanza a las superficies repetidas de la app: blanco y grises en claro, y sus
+   equivalentes en oscuro. El fondo del body lleva un degradado suave con el color
+   de la paleta; sin el, el desenfoque no tendria nada que mostrar. */
+[data-glass="on"] body {
+  background-image:
+    radial-gradient(90% 70% at 8% 0%, rgb(var(--blue-200) / 0.55) 0%, transparent 60%),
+    radial-gradient(80% 60% at 100% 10%, rgb(var(--amber-100) / 0.45) 0%, transparent 55%);
+  background-attachment: fixed;
+}
+
+[data-glass="on"] .bg-white {
+  background-color: rgb(var(--gray-50) / 0.72);
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+}
+[data-glass="on"] .bg-gray-50 {
+  background-color: rgb(var(--gray-100) / 0.66);
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+}
+[data-glass="on"] .dark .bg-gray-800,
+[data-glass="on"] .dark .bg-gray-900 {
+  background-color: rgb(var(--gray-900) / 0.7);
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+}
+
+/* Los modales y menus flotantes ya tenian sombra; se les deja algo mas de blur,
+   que es donde el vidrio tiene sentido y no estorba a la lectura de tablas. */
+[data-glass="on"] .fixed .bg-white,
+[data-glass="on"] .fixed .dark\:bg-gray-800 {
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+}
