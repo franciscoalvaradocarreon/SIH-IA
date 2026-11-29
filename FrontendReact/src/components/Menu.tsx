@@ -369,11 +369,11 @@ const Menu: React.FC = () => {
         <div className="flex items-center gap-2">
           <button
             onClick={handleLogout}
-            className={`flex items-center ${collapsed ? 'justify-center' : 'gap-3'} flex-1 px-4 py-2.5 rounded-lg text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 transition-all duration-200`}
+            className={`flex items-center ${collapsed ? 'justify-center' : 'gap-2'} min-w-0 flex-1 px-3 py-2.5 rounded-lg text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 transition-all duration-200`}
             title={`Cerrar sesión${version ? ` · ${version.version} (${version.commit})` : ''}`}
           >
             <IconsMd.MdLogout className="w-5 h-5 flex-shrink-0" />
-            {!collapsed && <span className="text-sm font-medium">Cerrar sesión</span>}
+            {!collapsed && <span className="whitespace-nowrap text-sm font-medium">Cerrar sesión</span>}
           </button>
 
           {/*
@@ -382,7 +382,7 @@ const Menu: React.FC = () => {
           */}
           {!collapsed && version && (
             <span
-              className="shrink-0 pr-1 text-[11px] text-gray-400 dark:text-gray-500"
+              className="shrink-0 text-[11px] tabular-nums text-gray-400 dark:text-gray-500"
               title={`${version.aplicacion} ${version.version}
 commit: ${version.commit}
 construido: ${version.construido}`}
