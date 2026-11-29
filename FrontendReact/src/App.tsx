@@ -25,7 +25,6 @@ import Grupos from './components/Grupos';
 import GrupoForm from './components/GrupoForm';
 import AulaForm from './components/AulaForm';
 import Aulas from './components/Aulas';
-import DemoPaletas from './components/DemoPaletas';
 import RolMenu from './components/RolMenu';
 import MenuCrudForm from './components/MenuCrudForm';
 import MenuCrud from './components/MenuCrud';
@@ -57,8 +56,6 @@ function App() {
         <Routes>
           {/* Rutas públicas */}
           <Route path="/login" element={<Login />} />
-          {/* Demo temporal de paletas: fuera del Layout y sin sesion. No es producto. */}
-          <Route path="/demo-paletas" element={<DemoPaletas />} />
           <Route path="/seleccionar-escuela" element={<EscuelaSelector />} />
           <Route path="/recuperar-password" element={<RecuperarPassword />} />
           <Route path="/restablecer-password" element={<RestablecerPassword />} />
