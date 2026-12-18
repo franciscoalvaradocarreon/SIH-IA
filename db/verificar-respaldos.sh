@@ -24,7 +24,8 @@
 # ============================================================================
 set -uo pipefail
 
-DESTINO="${DESTINO:-$HOME/respaldos}"
+PROYECTO="$(cd "$(dirname "$0")/.." && pwd)"
+DESTINO="${DESTINO:-$PROYECTO/respaldos}"
 MAX_HORAS="${1:-48}"
 MIN_BYTES="${MIN_BYTES:-20000}"
 VOLUMEN="${VOLUMEN:-sih-ia_uploads}"

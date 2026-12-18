@@ -73,3 +73,6 @@ documentacion/
 documento_analisis_*.md
 requerimiento.txt
 db/04_datos_cliente.sql
+
+# Respaldos locales: nunca al repositorio
+respaldos/

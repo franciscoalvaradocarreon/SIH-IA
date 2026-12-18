@@ -15,7 +15,7 @@ Todo lo que aparece aquí está probado en este despliegue.
 | Carpeta del proyecto | `/opt/sih` |
 | Imagen | `ghcr.io/franciscoalvaradocarreon/sih-ia` |
 | Contenedores | `sih-ia-app-1`, `sih-ia-db-1`, `sih-ia-caddy-1` |
-| Respaldos | `~/respaldos`, diarios a las 02:00, se conservan 14 |
+| Respaldos | `/opt/sih/respaldos`, diarios a las 02:00, se conservan 14 |
 | Comprobación de salud | `http://140.84.191.170/api/version` |
 
 **Antes de empezar**, comprueba que tu atajo SSH funciona:
@@ -169,13 +169,13 @@ La reversa de imagen es segura **mientras la versión nueva no haya cambiado la 
 ### Paso 1 · Ver qué respaldos hay
 
 ```powershell
-ssh sih "ls -la ~/respaldos/"
+ssh sih "ls -la /opt/sih/respaldos/"
 ```
 
 ### Paso 2 · Comprobar que el respaldo sirve (antes de tocar producción)
 
 ```powershell
-ssh sih "cd /opt/sih && ./db/restaurar.sh ~/respaldos/SIH-20260922-020000.sql.gz"
+ssh sih "cd /opt/sih && ./db/restaurar.sh /opt/sih/respaldos/SIH-20260922-020000.sql.gz"
 ```
 
 Esto lo carga en una base **aparte**, cuenta las filas y la borra. Si los números cuadran (escuelas, grupos, clases en horario), el respaldo es bueno.
@@ -183,7 +183,7 @@ Esto lo carga en una base **aparte**, cuenta las filas y la borra. Si los númer
 ### Paso 3 · Bajar copia a tu PC (por si acaso)
 
 ```powershell
-scp sih:~/respaldos/SIH-20260922-020000.sql.gz D:\RespaldosSIH\
+scp sih:/opt/sih/respaldos/SIH-20260922-020000.sql.gz D:\RespaldosSIH\
 ```
 
 ### Paso 4 · Restaurar en producción
@@ -195,7 +195,7 @@ ssh sih "cd /opt/sih && docker compose stop app"
 ```
 
 ```powershell
-ssh sih "cd /opt/sih && gunzip -c ~/respaldos/SIH-20260922-020000.sql.gz | docker compose exec -T db psql -U User_app -d SIH -v ON_ERROR_STOP=1 -q"
+ssh sih "cd /opt/sih && gunzip -c /opt/sih/respaldos/SIH-20260922-020000.sql.gz | docker compose exec -T db psql -U User_app -d SIH -v ON_ERROR_STOP=1 -q"
 ```
 
 ```powershell
@@ -231,7 +231,7 @@ ssh sih "cd /opt/sih && docker compose logs db --tail 30"
 ssh sih "curl -s http://127.0.0.1/api/version"
 
 # Espacio en disco
-ssh sih "df -h / && du -sh /opt/sih ~/respaldos"
+ssh sih "df -h / && du -sh /opt/sih"
 
 # Memoria
 ssh sih "free -h"
@@ -288,12 +288,12 @@ su heap sobre los 24 GB de la máquina en vez de sobre un límite decidido.
 
 | Tarea | Comando |
 |---|---|
-| Automático | Diario a las 02:00 (cron). Registro en `~/respaldos/respaldo.log` |
+| Automático | Diario a las 02:00 (cron). Registro en `/opt/sih/respaldos/respaldo.log` |
 | Forzar uno ahora | `ssh sih "cd /opt/sih && ./db/respaldar.sh"` |
 | Probar que un respaldo sirve | `ssh sih "cd /opt/sih && ./db/restaurar.sh"` |
-| Ver el registro | `ssh sih "tail -20 ~/respaldos/respaldo.log"` |
-| Bajar copia al PC | `scp sih:~/respaldos/*.sql.gz D:\RespaldosSIH\` |
-| Liberar el servidor | `ssh sih "ls -1t ~/respaldos/SIH-*.sql.gz \| tail -n +2 \| xargs -r rm -f"` (conserva el último) |
+| Ver el registro | `ssh sih "tail -20 /opt/sih/respaldos/respaldo.log"` |
+| Bajar copia al PC | `scp sih:/opt/sih/respaldos/*.sql.gz D:\RespaldosSIH\` |
+| Liberar el servidor | `ssh sih "ls -1t /opt/sih/respaldos/SIH-*.sql.gz \| tail -n +2 \| xargs -r rm -f"` (conserva el último) |
 
 **Regla de oro**: no borres nada del servidor hasta haber verificado la copia local
 (verificar que el archivo pesa ~44 KB y que su firma gzip es correcta).
@@ -304,7 +304,7 @@ su heap sobre los 24 GB de la máquina en vez de sobre un límite decidido.
 
 | Frecuencia | Qué revisar |
 |---|---|
-| Semanal | Que el cron de respaldos sigue funcionando (`tail ~/respaldos/respaldo.log`) |
+| Semanal | Que el cron de respaldos sigue funcionando (`tail /opt/sih/respaldos/respaldo.log`) |
 | Semanal | Bajar una copia de respaldo al PC |
 | Mensual | Probar una restauración completa (`./db/restaurar.sh`) |
 | Mensual | Consola de Oracle: consumo dentro del Always Free y estado de la instancia |

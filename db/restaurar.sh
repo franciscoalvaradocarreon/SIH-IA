@@ -50,7 +50,8 @@ if [ "$PRUEBA" = "$BASE" ] || [ "$PRUEBA" != "sih_prueba_restauracion" ]; then
 fi
 
 # Si no se indica archivo, se toma el mas reciente.
-ARCHIVO="${1:-$(ls -1t "$HOME/respaldos"/SIH-*.sql.gz 2>/dev/null | head -1 || true)}"
+PROYECTO="$(cd "$(dirname "$0")/.." && pwd)"
+ARCHIVO="${1:-$(ls -1t "$PROYECTO/respaldos"/SIH-*.sql.gz 2>/dev/null | head -1 || true)}"
 if [ -z "$ARCHIVO" ] || [ ! -f "$ARCHIVO" ]; then
   echo "ERROR: no hay respaldo que restaurar. Uso: ./db/restaurar.sh <archivo.sql.gz>"
   exit 1

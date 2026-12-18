@@ -46,7 +46,8 @@ if [ ! -f .env ]; then
   exit 1
 fi
 
-DESTINO="${1:-$HOME/respaldos}"
+PROYECTO="$(cd "$(dirname "$0")/.." && pwd)"
+DESTINO="${1:-$PROYECTO/respaldos}"
 RETENER="${RETENER:-14}"
 BASE="$(leer_env DB_NAME)";    BASE="${BASE:-SIH}"
 USUARIO="$(leer_env DB_USER)"; USUARIO="${USUARIO:-User_app}"
