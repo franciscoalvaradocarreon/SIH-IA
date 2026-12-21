@@ -27,7 +27,7 @@ public class UsuarioCrearDTO {
     @Size(max = 150)
     private String nombreCompleto;
 
-    @NotBlank(message = "El email es obligatorio")
+    /** Opcional: se puede dar de alta una cuenta solo con su nombre de usuario. */
     @Email(message = "Formato de email inválido")
     @Size(max = 100)
     private String email;

@@ -76,6 +76,18 @@ public interface UsuarioRepositorio extends JpaRepository<Usuario, Long> {
     Optional<Usuario> findByEmailConRelaciones(@Param("email") String email);
 
     /**
+     * Igual que el anterior, pero por nombre de usuario. Se usa en el login cuando lo
+     * tecleado no corresponde a ningun correo: el correo es opcional en el catalogo,
+     * asi que una cuenta puede no tenerlo y entrar solo con su nickname.
+     */
+    @Query("SELECT DISTINCT u FROM Usuario u " +
+           "LEFT JOIN FETCH u.relacionesEscuelaRol r " +
+           "LEFT JOIN FETCH r.escuela " +
+           "LEFT JOIN FETCH r.rol " +
+           "WHERE u.usuario = :usuario")
+    Optional<Usuario> findByUsuarioConRelaciones(@Param("usuario") String usuario);
+
+    /**
      * Incrementa el contador de sesiones del usuario: TODOS los tokens emitidos antes dejan de valer
      * (al instante y en todos sus dispositivos). Es lo que se ejecuta al cerrar sesion y al cambiar o
      * restablecer la contrasena.

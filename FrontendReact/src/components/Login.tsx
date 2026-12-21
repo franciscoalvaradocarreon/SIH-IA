@@ -60,7 +60,7 @@ const Login: React.FC = () => {
       // Varias escuelas: ir al selector.
       navigate('/seleccionar-escuela', { replace: true });
     } catch (err: any) {
-      setError(err?.message || 'Correo o contraseña incorrectos');
+      setError(err?.message || 'Usuario o contraseña incorrectos');
     } finally {
       setLoading(false);
     }
@@ -115,19 +115,20 @@ const Login: React.FC = () => {
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
-                Correo electrónico
+                Usuario o correo
               </label>
               <div className="relative group">
                 <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none transition-colors group-focus-within:text-blue-500">
                   <MdEmail className="h-5 w-5 text-gray-400 dark:text-gray-500 group-focus-within:text-blue-500" />
                 </div>
                 <input
-                  type="email"
+                  type="text"
+              autoComplete="username"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   className="w-full pl-12 pr-4 py-3 bg-white/70 dark:bg-gray-700/70 border border-gray-400 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 outline-none text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500"
-                  placeholder="nombre@correo.com"
+                  placeholder="usuario o correo"
                 />
               </div>
             </div>

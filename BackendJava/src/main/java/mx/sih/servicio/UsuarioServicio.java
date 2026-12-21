@@ -120,10 +120,20 @@ public class UsuarioServicio {
     // Altas y cambios
     // ============================================================
 
+    /** Correo normalizado, o null si viene vacio: el correo es opcional. */
+    private String normalizarEmail(String email) {
+        if (email == null) {
+            return null;
+        }
+        String valor = email.trim();
+        return valor.isEmpty() ? null : valor;
+    }
+
     @Transactional
     public UsuarioDTO crearUsuario(UsuarioCrearDTO dto) {
-        if (usuarioRepositorio.existsByEmail(dto.getEmail())) {
-            throw new NegocioExcepcion("Ya existe un usuario con el email: " + dto.getEmail());
+        String email = normalizarEmail(dto.getEmail());
+        if (email != null && usuarioRepositorio.existsByEmail(email)) {
+            throw new NegocioExcepcion("Ya existe un usuario con el email: " + email);
         }
         if (usuarioRepositorio.existsByUsuario(dto.getUsuario())) {
             throw new NegocioExcepcion("Ya existe un usuario con el nombre: " + dto.getUsuario());
@@ -158,7 +168,7 @@ public class UsuarioServicio {
         Usuario usuario = new Usuario();
         usuario.setUsuario(dto.getUsuario());
         usuario.setNombreCompleto(dto.getNombreCompleto());
-        usuario.setEmail(dto.getEmail());
+        usuario.setEmail(email);
         // Vigencia: se guarda tal cual llega. Vacio (null) = sin limite, que es como estan todos los
         // usuarios anteriores a este cambio.
         usuario.setVigenteHasta(dto.getVigenteHasta());
@@ -179,11 +189,13 @@ public class UsuarioServicio {
     @Transactional
     public UsuarioDTO actualizarUsuario(Long usuarioId, UsuarioCrearDTO dto) {
         Usuario usuario = obtenerUsuarioOError(usuarioId);
+        String email = normalizarEmail(dto.getEmail());
 
         // Unicidad (excluyendo el mismo registro)
-        if (!usuario.getEmail().equals(dto.getEmail()) &&
-            usuarioRepositorio.existsByEmailAndIdNot(dto.getEmail(), usuarioId)) {
-            throw new NegocioExcepcion("Ya existe otro usuario con el email: " + dto.getEmail());
+        if (!java.util.Objects.equals(usuario.getEmail(), email) &&
+                email != null &&
+                usuarioRepositorio.existsByEmailAndIdNot(email, usuarioId)) {
+            throw new NegocioExcepcion("Ya existe otro usuario con el email: " + email);
         }
         if (!usuario.getUsuario().equals(dto.getUsuario()) &&
             usuarioRepositorio.existsByUsuarioAndIdNot(dto.getUsuario(), usuarioId)) {
@@ -244,7 +256,7 @@ public class UsuarioServicio {
         // Campos básicos
         usuario.setUsuario(dto.getUsuario());
         usuario.setNombreCompleto(dto.getNombreCompleto());
-        usuario.setEmail(dto.getEmail());
+        usuario.setEmail(email);
         // Vigencia: se guarda tal cual llega. Vacio (null) = sin limite, que es como estan todos los
         // usuarios anteriores a este cambio.
         usuario.setVigenteHasta(dto.getVigenteHasta());

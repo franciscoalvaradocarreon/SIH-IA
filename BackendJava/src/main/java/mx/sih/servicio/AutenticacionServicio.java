@@ -32,7 +32,7 @@ import java.util.Locale;
 public class AutenticacionServicio {
 
     private static final String MENSAJE_CREDENCIALES_INVALIDAS =
-            "Correo o contraseña incorrectos";
+            "Usuario o contraseña incorrectos";
 
     private final UsuarioRepositorio usuarioRepositorio;
     private final PasswordEncoder codificadorPassword;
@@ -70,6 +70,11 @@ public class AutenticacionServicio {
 
         // 2) Buscar al usuario (con sus relaciones para armar los claims)
         var usuarioOpt = usuarioRepositorio.findByEmailConRelaciones(correo);
+        if (usuarioOpt.isEmpty()) {
+            // El correo es opcional en el catalogo: si no coincide con ninguno, se intenta
+            // como nombre de usuario. Asi una cuenta sin correo entra con su nickname.
+            usuarioOpt = usuarioRepositorio.findByUsuarioConRelaciones(correo);
+        }
         if (usuarioOpt.isEmpty()) {
             // Verificación de descarte: mismo costo que un login real.
             // NO se agrega aviso de "intentos restantes": el correo no existe
