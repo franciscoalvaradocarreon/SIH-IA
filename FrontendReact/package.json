@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@thirdbracket/bracketui": "^4.0.0",
-    "axios": "^1.20.0",
+    "axios": "^1.22.0",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.8",
     "marked": "^18.4.4",
