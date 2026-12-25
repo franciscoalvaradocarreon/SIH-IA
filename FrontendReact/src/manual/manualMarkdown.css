@@ -1,0 +1,347 @@
+/*
+ * Estilos del manual del administrador renderizado desde Markdown.
+ *
+ * Usa los tokens de color de la aplicación (--gray-*, --blue-*) para que acompañe a la paleta
+ * activa y al modo oscuro. Todo queda dentro de .manual-md: no afecta a ninguna otra pantalla.
+ */
+
+.manual-md {
+  color: rgb(var(--gray-800));
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.dark .manual-md {
+  color: rgb(var(--gray-200));
+}
+
+.manual-md > :first-child {
+  margin-top: 0;
+}
+
+.manual-md h1,
+.manual-md h2,
+.manual-md h3 {
+  color: rgb(var(--gray-900));
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.dark .manual-md h1,
+.dark .manual-md h2,
+.dark .manual-md h3 {
+  color: rgb(var(--gray-50));
+}
+
+.manual-md h1 {
+  margin: 0 0 0.75rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.manual-md h2 {
+  margin: 2.5rem 0 0.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(var(--gray-200));
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.dark .manual-md h2 {
+  border-top-color: rgb(var(--gray-700));
+}
+
+.manual-md h3 {
+  margin: 1.75rem 0 0.5rem;
+  font-size: 1.075rem;
+  font-weight: 600;
+}
+
+.manual-md [id] {
+  scroll-margin-top: 1.25rem;
+}
+
+.manual-md p {
+  margin: 0.75rem 0;
+}
+
+.manual-md strong {
+  color: rgb(var(--gray-900));
+  font-weight: 600;
+}
+
+.dark .manual-md strong {
+  color: rgb(var(--gray-50));
+}
+
+.manual-md a {
+  color: rgb(var(--blue-700));
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+.dark .manual-md a {
+  color: rgb(var(--blue-300));
+}
+
+.manual-md a:hover {
+  text-decoration: underline;
+}
+
+.manual-md ul,
+.manual-md ol {
+  margin: 0.5rem 0 1rem;
+  padding-left: 1.5rem;
+}
+
+.manual-md ul {
+  list-style: disc;
+}
+
+.manual-md ol {
+  list-style: decimal;
+}
+
+.manual-md li {
+  margin: 0.3rem 0;
+  padding-left: 0.15rem;
+}
+
+.manual-md li::marker {
+  color: rgb(var(--gray-500));
+}
+
+.manual-md li > ul,
+.manual-md li > ol {
+  margin: 0.25rem 0 0.25rem;
+}
+
+.manual-md blockquote {
+  margin: 1.25rem 0;
+  padding: 0.5rem 1rem;
+  border-left: 3px solid rgb(var(--blue-500));
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: rgb(var(--blue-50) / 0.7);
+}
+
+.dark .manual-md blockquote {
+  background: rgb(var(--blue-950) / 0.45);
+}
+
+.manual-md blockquote > :first-child {
+  margin-top: 0;
+}
+
+.manual-md blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.manual-md hr {
+  margin: 2rem 0;
+  border: 0;
+  border-top: 1px solid rgb(var(--gray-200));
+}
+
+.dark .manual-md hr {
+  border-top-color: rgb(var(--gray-700));
+}
+
+.manual-md code {
+  padding: 0.1em 0.35em;
+  border: 1px solid rgb(var(--gray-200));
+  border-radius: 0.25rem;
+  background: rgb(var(--gray-100));
+  color: rgb(var(--gray-800));
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+}
+
+.dark .manual-md code {
+  border-color: rgb(var(--gray-700));
+  background: rgb(var(--gray-800));
+  color: rgb(var(--gray-100));
+}
+
+.manual-md pre {
+  margin: 1rem 0 1.25rem;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  border-radius: 0.5rem;
+  background: rgb(var(--gray-900));
+  color: rgb(var(--gray-50));
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.dark .manual-md pre {
+  background: rgb(var(--gray-950));
+}
+
+.manual-md pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+}
+
+.manual-md .manual-table-wrap {
+  margin: 1rem 0 1.25rem;
+  overflow-x: auto;
+  border: 1px solid rgb(var(--gray-200));
+  border-radius: 0.5rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dark .manual-md .manual-table-wrap {
+  border-color: rgb(var(--gray-700));
+}
+
+.manual-md .manual-table-wrap table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.manual-md th {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid rgb(var(--gray-300));
+  background: rgb(var(--gray-100));
+  color: rgb(var(--gray-900));
+  font-weight: 600;
+  text-align: left;
+  vertical-align: bottom;
+}
+
+.dark .manual-md th {
+  border-bottom-color: rgb(var(--gray-600));
+  background: rgb(var(--gray-800));
+  color: rgb(var(--gray-50));
+}
+
+.manual-md td {
+  padding: 0.55rem 0.75rem;
+  border-top: 1px solid rgb(var(--gray-200));
+  color: rgb(var(--gray-700));
+  text-align: left;
+  vertical-align: top;
+}
+
+.dark .manual-md td {
+  border-top-color: rgb(var(--gray-700));
+  color: rgb(var(--gray-300));
+}
+
+.manual-md tbody tr:nth-child(even) td {
+  background: rgb(var(--gray-50) / 0.7);
+}
+
+.dark .manual-md tbody tr:nth-child(even) td {
+  background: rgb(var(--gray-900) / 0.5);
+}
+
+.manual-md td code,
+.manual-md th code {
+  overflow-wrap: anywhere;
+}
+
+@media print {
+  .manual-md,
+  .dark .manual-md {
+    color: #111 !important;
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+
+  .manual-md h1,
+  .manual-md h2,
+  .manual-md h3,
+  .dark .manual-md h1,
+  .dark .manual-md h2,
+  .dark .manual-md h3,
+  .manual-md strong,
+  .dark .manual-md strong {
+    color: #111 !important;
+  }
+
+  .manual-md h2 {
+    margin-top: 1.5rem;
+    padding-top: 0.75rem;
+    border-top-color: #ccc !important;
+    font-size: 15pt;
+  }
+
+  .manual-md h3 {
+    font-size: 11.5pt;
+  }
+
+  .manual-md h1,
+  .manual-md h2,
+  .manual-md h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .manual-md h2 + *,
+  .manual-md h3 + * {
+    break-before: avoid;
+    page-break-before: avoid;
+  }
+
+  .manual-md p,
+  .manual-md li,
+  .manual-md tr,
+  .manual-md blockquote {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .manual-md a,
+  .dark .manual-md a {
+    color: #111 !important;
+    text-decoration: none;
+  }
+
+  .manual-md blockquote,
+  .dark .manual-md blockquote {
+    background: #f3f4f6 !important;
+  }
+
+  .manual-md code,
+  .dark .manual-md code {
+    border-color: #bbb !important;
+    background: #f3f4f6 !important;
+    color: #111 !important;
+  }
+
+  .manual-md .manual-table-wrap {
+    overflow: visible;
+    border-color: #bbb !important;
+  }
+
+  .manual-md th,
+  .manual-md td,
+  .dark .manual-md th,
+  .dark .manual-md td {
+    border-color: #bbb !important;
+    background: transparent !important;
+    color: #111 !important;
+  }
+
+  .manual-md th {
+    background: #ececec !important;
+  }
+
+  .manual-md thead {
+    display: table-header-group;
+  }
+
+  .manual-md p,
+  .manual-md li {
+    orphans: 3;
+    widows: 3;
+  }
+}

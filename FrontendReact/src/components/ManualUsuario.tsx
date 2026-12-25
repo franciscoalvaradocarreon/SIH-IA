@@ -8,17 +8,19 @@ import {
   versionParaRol,
   type BloqueManual,
 } from '../manual/manuales';
+import { MANUAL_ADMINISTRADOR_HTML } from '../manual/manualAdministrador';
 
 /**
  * MANUAL DE USUARIO, EN EL DASHBOARD.
  *
  * Muestra la versión que le toca al usuario que entró:
- *   - ADMIN  -> Manual del administrador (incluye usuarios, escuelas, menús, correo y operación).
- *   - Cualquier otro rol -> Manual del coordinador (el trabajo académico del día a día).
+ *   - ADMIN  -> Manual de usuario del administrador, completo, renderizado desde
+ *               `manual/manual-usuario-administrador.md`.
+ *   - Cualquier otro rol -> Manual del coordinador (la guía breve de `manuales.ts`).
  *
  * Los roles se leen de la escuela activa si están disponibles (un mismo usuario puede tener distinto
  * rol en cada escuela); si todavía no cargaron, se usan los del token. La decisión vive en
- * manuales.ts (versionParaRol), así que la pantalla solo pinta lo que le devuelven.
+ * manuales.ts (versionParaRol).
  *
  * Los controles van con `no-print` para que al imprimir (o guardar en PDF desde el navegador) salga
  * solo el manual, limpio.
@@ -96,10 +98,11 @@ const ManualUsuario: React.FC = () => {
   );
 
   const version = versionParaRol(rolesEfectivos);
+  const esAdministrador = version === 'administrador';
   const secciones = useMemo(() => seccionesParaRol(rolesEfectivos), [rolesEfectivos]);
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
+    <div className={`mx-auto space-y-6 ${esAdministrador ? 'max-w-5xl' : 'max-w-4xl'}`}>
       {/* ── Encabezado y controles (no salen al imprimir) ── */}
       <div className="no-print rounded-xl border border-gray-400 bg-white p-5 shadow-md dark:border-gray-700 dark:bg-gray-800">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -110,11 +113,13 @@ const ManualUsuario: React.FC = () => {
                 {tituloManual(version)}
               </h1>
               <p className="text-sm text-gray-500 dark:text-gray-400">
-                {secciones.length} secciones · Sistema Integral de Horarios
+                {esAdministrador
+                  ? 'Guía completa del SIH: funcionamiento, pantallas y opciones'
+                  : `${secciones.length} secciones · Sistema Integral de Horarios`}
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-semibold text-blue-800 dark:bg-blue-900/40 dark:text-blue-200">
               Versión {version}
             </span>
@@ -136,60 +141,70 @@ const ManualUsuario: React.FC = () => {
         </div>
       </div>
 
-      {/* ── Índice ── */}
-      <nav className="no-print rounded-xl border border-gray-400 bg-white p-5 shadow-md dark:border-gray-700 dark:bg-gray-800">
-        <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">
-          Contenido
-        </h2>
-        <ol className="grid gap-1.5 sm:grid-cols-2">
-          {secciones.map((s, i) => (
-            <li key={s.id} className="text-sm">
-              <a
-                href={`#${s.id}`}
-                className="text-blue-700 hover:underline dark:text-blue-300"
-              >
-                {i + 1}. {s.titulo}
-              </a>
-            </li>
-          ))}
-        </ol>
-      </nav>
-
-      {/* ── Secciones ── */}
-      {secciones.map((s, i) => (
-        <section
-          key={s.id}
-          id={s.id}
-          className="break-inside-avoid scroll-mt-4 rounded-xl border border-gray-400 bg-white p-5 shadow-md dark:border-gray-700 dark:bg-gray-800"
-        >
-          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2 border-b border-gray-200 pb-2 dark:border-gray-700">
-            <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100">
-              {i + 1}. {s.titulo}
+      {esAdministrador ? (
+        /* ── Manual completo del administrador, generado desde Markdown ── */
+        <article
+          className="manual-md rounded-xl border border-gray-400 bg-white p-5 shadow-md dark:border-gray-700 dark:bg-gray-800 sm:p-8 print:border-0 print:bg-transparent print:p-0 print:shadow-none"
+          dangerouslySetInnerHTML={{ __html: MANUAL_ADMINISTRADOR_HTML }}
+        />
+      ) : (
+        <>
+          {/* ── Índice ── */}
+          <nav className="no-print rounded-xl border border-gray-400 bg-white p-5 shadow-md dark:border-gray-700 dark:bg-gray-800">
+            <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">
+              Contenido
             </h2>
-            {s.ruta && (
-              <Link
-                to={s.ruta}
-                className="no-print flex items-center gap-1 text-xs font-medium text-blue-700 hover:underline dark:text-blue-300"
-              >
-                <MdOpenInNew /> Ir a la pantalla
-              </Link>
-            )}
-          </div>
-          {s.resumen && (
-            <p className="mb-3 text-sm italic text-gray-500 dark:text-gray-400">{s.resumen}</p>
-          )}
-          <div className="space-y-3">
-            {s.bloques.map((b, j) => (
-              <Bloque key={j} bloque={b} />
-            ))}
-          </div>
-        </section>
-      ))}
+            <ol className="grid gap-1.5 sm:grid-cols-2">
+              {secciones.map((s, i) => (
+                <li key={s.id} className="text-sm">
+                  <a
+                    href={`#${s.id}`}
+                    className="text-blue-700 hover:underline dark:text-blue-300"
+                  >
+                    {i + 1}. {s.titulo}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
 
-      <p className="no-print pb-4 text-center text-xs text-gray-500 dark:text-gray-400">
-        Si algo de este manual no coincide con lo que ves en pantalla, avísale al administrador: el
-        manual se actualiza con cada versión del sistema.
-      </p>
+          {/* ── Secciones ── */}
+          {secciones.map((s, i) => (
+            <section
+              key={s.id}
+              id={s.id}
+              className="break-inside-avoid scroll-mt-4 rounded-xl border border-gray-400 bg-white p-5 shadow-md dark:border-gray-700 dark:bg-gray-800"
+            >
+              <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2 border-b border-gray-200 pb-2 dark:border-gray-700">
+                <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100">
+                  {i + 1}. {s.titulo}
+                </h2>
+                {s.ruta && (
+                  <Link
+                    to={s.ruta}
+                    className="no-print flex items-center gap-1 text-xs font-medium text-blue-700 hover:underline dark:text-blue-300"
+                  >
+                    <MdOpenInNew /> Ir a la pantalla
+                  </Link>
+                )}
+              </div>
+              {s.resumen && (
+                <p className="mb-3 text-sm italic text-gray-500 dark:text-gray-400">{s.resumen}</p>
+              )}
+              <div className="space-y-3">
+                {s.bloques.map((b, j) => (
+                  <Bloque key={j} bloque={b} />
+                ))}
+              </div>
+            </section>
+          ))}
+
+          <p className="no-print pb-4 text-center text-xs text-gray-500 dark:text-gray-400">
+            Si algo de este manual no coincide con lo que ves en pantalla, avísale al administrador: el
+            manual se actualiza con cada versión del sistema.
+          </p>
+        </>
+      )}
     </div>
   );
 };

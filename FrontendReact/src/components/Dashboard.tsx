@@ -21,8 +21,8 @@ import { tituloManual, versionParaRol } from '../manual/manuales';
  * Tarjeta del MANUAL DE USUARIO.
  *
  * La version no se elige aqui: se deduce de los roles (ADMIN -> administrador, cualquier otro ->
- * coordinador) en manuales.ts, que es el mismo modulo que alimenta la pantalla del manual. Asi la
- * tarjeta y el documento no se pueden desfasar.
+ * coordinador) en manuales.ts, el mismo modulo que alimenta la pantalla del manual. El
+ * administrador abre el manual completo en Markdown; el resto ve la guia breve del coordinador.
  */
 const TarjetaManual: React.FC = () => {
   const { roles, rolesEscuelaActiva } = useAuth();
@@ -40,7 +40,7 @@ const TarjetaManual: React.FC = () => {
             </h2>
             <p className="text-sm text-gray-600 dark:text-gray-300">
               {version === 'administrador'
-                ? 'Incluye la operación académica completa y la administración del sistema: usuarios, roles, menús, correo y respaldos.'
+                ? 'Guía completa del sistema: funcionamiento, todas las pantallas y sus opciones.'
                 : 'La guía de la operación académica: catálogos, disponibilidad, asignación, generación del horario y reportes.'}
             </p>
           </div>

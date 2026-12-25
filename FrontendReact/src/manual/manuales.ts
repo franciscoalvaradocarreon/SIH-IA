@@ -1,16 +1,16 @@
 /**
- * MANUAL DE USUARIO DEL SISTEMA (SIH-IA).
+ * GUÍA BREVE DEL SISTEMA (SIH-IA) PARA ROLES NO ADMINISTRADORES.
  *
- * Una sola fuente de contenido con dos versiones:
+ * El administrador ya no usa este arreglo: su manual completo vive en
+ * `manual-usuario-administrador.md` (mismo contenido que el documento de `documentacion/`) y lo
+ * renderiza `ManualUsuario.tsx` con `manualAdministrador.ts`.
  *
- *   - COORDINADOR: todo el trabajo del dia a dia (catalogos, disponibilidad, asignacion,
- *     generacion, tablero manual, vistas y reportes).
- *   - ADMINISTRADOR: lo mismo, mas las secciones marcadas `soloAdmin` (usuarios, escuelas, menus,
- *     correo y operacion). Las secciones son las mismas piezas de texto, asi que no hay dos
- *     documentos que se puedan contradecir.
+ * Aquí se conserva la guía de coordinación (catálogos, disponibilidad, asignación, generación,
+ * tablero manual, vistas y reportes). Las piezas marcadas `soloAdmin` son las que tenía la antigua
+ * versión del administrador y ya no se muestran en la aplicación.
  *
- * La version se decide por los roles del usuario: ADMIN ve la de administrador y cualquier otro
- * rol ve la de coordinador (ver versionParaRol). El indice sigue el menu real del sistema.
+ * La versión visible se decide por los roles del usuario: ADMIN se identifica como administrador y
+ * cualquier otro rol como coordinador (ver versionParaRol).
  */
 
 export type TipoBloque = 'parrafo' | 'lista' | 'pasos' | 'aviso';
@@ -460,4 +460,4 @@ export const seccionesParaRol = (roles: string[]): SeccionManual[] => {
 
 /** Título que se muestra en la pantalla y en la tarjeta del dashboard. */
 export const tituloManual = (version: VersionManual): string =>
-  version === 'administrador' ? 'Manual del administrador' : 'Manual del coordinador';
+  version === 'administrador' ? 'Manual de usuario del administrador' : 'Manual del coordinador';

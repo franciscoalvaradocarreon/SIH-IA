@@ -1,16 +1,16 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import ManualUsuario from '../ManualUsuario'
-import { MANUAL, seccionesParaRol, tituloManual, versionParaRol } from '../../manual/manuales'
+import { seccionesParaRol, tituloManual, versionParaRol } from '../../manual/manuales'
 
 /**
  * PRUEBAS DEL MANUAL DE USUARIO.
  *
- * Lo que se fija aquí es la regla que se pidió: el ADMIN ve la versión del administrador y
- * CUALQUIER otro rol (coordinador, director, maestro o solo lectura) ve la del coordinador. Se
- * comprueba en las dos capas: la función que decide (versionParaRol/seccionesParaRol) y la pantalla
- * que lo pinta.
+ * El ADMIN ve el manual completo que viene del Markdown
+ * (`manual-usuario-administrador.md`). Cualquier otro rol (coordinador, director, maestro o solo
+ * lectura) sigue viendo la guía breve de coordinador definida en `manuales.ts`, sin secciones de
+ * administración.
  */
 
 // Los roles cambian de una prueba a otra, así que viven en un estado que se puede reescribir.
@@ -32,61 +32,74 @@ describe('Manual de usuario', () => {
     estado.roles = ['COORDINADOR']
   })
 
-  it('el administrador ve la version del administrador, con las secciones de administracion', () => {
+  it('el administrador ve el manual completo en Markdown, con las secciones de administracion', () => {
     estado.roles = ['ADMIN']
-    montar()
+    const { container } = montar()
 
     expect(screen.getByRole('heading', { level: 1, name: tituloManual('administrador') })).toBeInTheDocument()
-    expect(screen.getByText('Versión administrador')).toBeInTheDocument()
-    // Una seccion que solo existe en la version del administrador.
-    expect(screen.getByRole('heading', { level: 2, name: /Usuarios y roles/ })).toBeInTheDocument()
+    expect(tituloManual('administrador')).toBe('Manual de usuario del administrador')
+    expect(screen.getByText(/Guía completa del SIH/)).toBeInTheDocument()
+
+    const manual = container.querySelector('article.manual-md')
+    expect(manual).not.toBeNull()
+
+    // El título del Markdown se representa en la cabecera de la página: no debe duplicarse dentro
+    // del artículo.
+    expect(manual!.querySelector('h1')).toBeNull()
+    expect(within(manual as HTMLElement).getByRole('heading', { level: 2, name: '4. Administración del sistema' })).toBeInTheDocument()
+    expect(within(manual as HTMLElement).getByRole('heading', { level: 3, name: /4\.4 Gestión de Permisos/ })).toBeInTheDocument()
+    expect(within(manual as HTMLElement).getByRole('heading', { level: 2, name: '15. Mapa de pantallas y rutas' })).toBeInTheDocument()
   })
 
-  it('el coordinador ve la version del coordinador y NO las secciones de administracion', () => {
+  it('el manual del administrador renderiza tablas con scroll horizontal y un índice que apunta a anclas reales', () => {
+    estado.roles = ['ADMIN']
+    const { container } = montar()
+    const manual = container.querySelector('article.manual-md') as HTMLElement
+
+    expect(manual.querySelector('.manual-table-wrap table')).not.toBeNull()
+    expect(manual.querySelectorAll('table').length).toBeGreaterThan(10)
+
+    const enlaces = Array.from(manual.querySelectorAll('a[href^="#"]'))
+    expect(enlaces.length).toBe(15)
+
+    const ids = new Set(Array.from(manual.querySelectorAll('[id]')).map((el) => el.id))
+    for (const enlace of enlaces) {
+      const destino = enlace.getAttribute('href')!.slice(1)
+      expect(ids.has(destino), `el índice apunta a #${destino}, que no existe en el manual`).toBe(true)
+    }
+  })
+
+  it('el coordinador ve la guia breve del coordinador y NO el manual del administrador', () => {
     estado.roles = ['COORDINADOR']
-    montar()
+    const { container } = montar()
 
     expect(screen.getByRole('heading', { level: 1, name: tituloManual('coordinador') })).toBeInTheDocument()
-    expect(screen.getByText('Versión coordinador')).toBeInTheDocument()
+    expect(screen.getByText(/secciones · Sistema Integral de Horarios/)).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 2, name: /Catálogos/ })).toBeInTheDocument()
-    expect(screen.queryByRole('heading', { level: 2, name: /Usuarios y roles/ })).not.toBeInTheDocument()
+    expect(container.querySelector('article.manual-md')).toBeNull()
+    expect(screen.queryByRole('heading', { level: 2, name: /Administración del sistema/ })).not.toBeInTheDocument()
   })
 
-  it('cualquier otro rol (director, maestro, solo lectura) tambien ve la del coordinador', () => {
+  it('cualquier otro rol (director, maestro, solo lectura) tambien ve la guia del coordinador', () => {
     for (const rol of ['DIRECTOR', 'MAESTRO', 'VIEWER']) {
       expect(versionParaRol([rol])).toBe('coordinador')
     }
     expect(versionParaRol(['ADMIN', 'COORDINADOR'])).toBe('administrador')
 
     estado.roles = ['MAESTRO']
-    montar()
-    expect(screen.getByRole('heading', { level: 1, name: tituloManual('coordinador') })).toBeInTheDocument()
-    expect(screen.queryByRole('heading', { level: 2, name: /Menús y Rol-Menú/ })).not.toBeInTheDocument()
-  })
-
-  it('las secciones del administrador son las del coordinador mas las marcadas soloAdmin', () => {
-    const soloAdmin = MANUAL.filter(s => s.soloAdmin)
-    const deTodos = MANUAL.filter(s => !s.soloAdmin)
-
-    // El manual debe traer de las dos: si algun dia todas fueran de un solo tipo, esto avisa.
-    expect(soloAdmin.length).toBeGreaterThan(0)
-    expect(deTodos.length).toBeGreaterThan(0)
-
-    expect(seccionesParaRol(['ADMIN'])).toHaveLength(MANUAL.length)
-    expect(seccionesParaRol(['COORDINADOR'])).toHaveLength(deTodos.length)
-    expect(seccionesParaRol(['COORDINADOR']).some(s => s.soloAdmin)).toBe(false)
-  })
-
-  it('el indice y las secciones salen del mismo arreglo (no pueden desfasarse)', () => {
-    estado.roles = ['ADMIN']
     const { container } = montar()
+    expect(screen.getByRole('heading', { level: 1, name: tituloManual('coordinador') })).toBeInTheDocument()
+    expect(container.querySelector('article.manual-md')).toBeNull()
+    expect(screen.queryByRole('heading', { level: 2, name: /Usuarios y roles/ })).not.toBeInTheDocument()
+  })
 
-    // Una sección dibujada por cada sección del contenido (el id es el ancla del índice)...
-    for (const seccion of MANUAL) {
-      expect(container.querySelector(`#${seccion.id}`), `falta la seccion ${seccion.id}`).not.toBeNull()
-    }
-    // ...y un enlace de índice por cada una, apuntando a esas anclas.
-    const enlaces = container.querySelectorAll('nav a[href^="#"]')
-    expect(enlaces).toHaveLength(MANUAL.length)
+  it('la guia breve del coordinador conserva su indice y sus secciones', () => {
+    estado.roles = ['COORDINADOR']
+    const { container } = montar()
+    const secciones = seccionesParaRol(['COORDINADOR'])
+
+    expect(secciones.some((s) => s.soloAdmin)).toBe(false)
+    expect(container.querySelectorAll('section')).toHaveLength(secciones.length)
+    expect(container.querySelectorAll('nav a[href^="#"]')).toHaveLength(secciones.length)
   })
 })
